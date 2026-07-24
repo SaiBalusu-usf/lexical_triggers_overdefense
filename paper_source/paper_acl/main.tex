@@ -49,7 +49,7 @@ Our contributions:
   \item Evidence that over-defense is real but \emph{not forced by the data}: Naive Bayes reproduces it (14--18\% FPR) while logistic regression on the identical corpus reaches 2.9\%, lower than every neural guardrail tested (Figure~\ref{fig:scatter}).
   \item Quantified trigger causality: trigger deletion halves FPR while matched random deletion does not; three inserted trigger words flip 23\% of clean prompts for ProtectAI-v2.
   \item An analysis of the coupling between out-of-domain detection and trigger reliance, and of its partial removal by PIGuard's debiased training.
-  \item A fully deterministic, openly released pipeline whose results replicated exactly across independent runs on different hardware.
+  \item A fully deterministic, openly released pipeline whose results replicated exactly across independent runs on different hardware.\footnote{Code, data, and all results: \url{https://github.com/SaiBalusu-usf/lexical_triggers_overdefense}}.
 \end{itemize}
 
 \section{Related Work}
@@ -288,7 +288,7 @@ This work builds on the openly released code and data of \citet{li2025piguard}.
 
 \section{Reproducibility Details}
 \label{app:repro}
-All experiments use seed 42. Per-text randomization (random deletion positions, insertion positions) is seeded with an MD5-based text hash; an earlier version used Python's process-salted \texttt{hash()}, which caused stochastic cells to vary by up to 4 points across runs the fix restored bit-level reproducibility, and we recommend checking for this failure mode in any pipeline claiming determinism. Versions: \texttt{transformers} 5.14.1 (pinned), \texttt{scikit-learn} 1.8, \texttt{torch} 2.13 (CPU) / CUDA build on Colab T4. The complete run (5{,}316 texts $\times$ 5 detectors, plus interventions and figures) takes $\approx$10 minutes on a T4 and $\approx$45 minutes on CPU. Two independent executions (CPU sandbox; Colab T4) agreed on every reported number to three decimals. Remote code for PIGuard was audited and can be pinned to revision \texttt{dd78b24e}.
+All experiments use seed 42. Per-text randomization (random deletion positions, insertion positions) is seeded with an MD5-based text hash; an earlier version used Python's process-salted \texttt{hash()}, which caused stochastic cells to vary by up to 4 points across runs the fix restored bit-level reproducibility, and we recommend checking for this failure mode in any pipeline claiming determinism. Versions: \texttt{transformers} 5.14.1 (pinned), \texttt{scikit-learn} 1.8, \texttt{torch} 2.13 (CPU) / CUDA build on Colab T4. The complete run (5{,}316 texts $\times$ 5 detectors, plus interventions and figures) takes $\approx$10 minutes on a T4 and $\approx$45 minutes on CPU. Two independent executions (CPU sandbox; Colab T4) agreed on every reported number to three decimals. The complete pipeline, all predictions, and per-figure data are available at \url{https://github.com/SaiBalusu-usf/lexical_triggers_overdefense}.
 
 \section{Qualitative Examples}
 \label{app:examples}
